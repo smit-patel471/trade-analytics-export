@@ -163,7 +163,7 @@ export default function App() {
             <div className="text-sm font-bold text-[#2864A0]">{fmtUsd(fin.revenue)}</div>
           </div>
           <div className={`rounded-lg px-3 py-1.5 border ${fin.profit >= 0 ? 'bg-emerald-50 border-emerald-200' : 'bg-rose-50 border-rose-200'}`}>
-            <div className="text-[10px] font-semibold uppercase text-slate-500">Op. Profit (Pre-Tax)</div>
+            <div className="text-[10px] font-semibold uppercase text-slate-500">Op. Profit (EBIT)</div>
             <div className={`text-sm font-bold ${fin.profit >= 0 ? 'text-emerald-700' : 'text-rose-700'}`}>
               {fmtUsd(fin.profit)}
             </div>
@@ -462,7 +462,7 @@ export default function App() {
                     <th className="p-2 text-right">Volume</th>
                     <th className="p-2 text-right">Contrib/t</th>
                     <th className="p-2 text-right">Break-Even</th>
-                    <th className="p-2 text-right">Net Profit</th>
+                    <th className="p-2 text-right">Scenario EBIT</th>
                   </tr>
                 </thead>
                 <tbody>
@@ -506,7 +506,7 @@ export default function App() {
 
             <div className="mt-3 p-3 rounded-lg bg-slate-50 border border-slate-200 text-[11px] text-slate-700 space-y-1">
               <div><strong>Price &amp; OpEx Basis (Assumptions):</strong> Proposed AISI 304 2B price <strong>${sellingPrice}/t CIF</strong> is a financial-model assumption (not an actual mill quotation), anchored to aggregate India&rarr;KOR UVs ($2,371/t in &apos;24; $2,049/t in &apos;25) vs KOR import UV ($1,891/t in &apos;24). Freight ($84/t) is an indicative benchmark.</div>
-              <div><strong>OpEx vs Working Capital (No Double-Counting):</strong> Operating Fixed Costs (${fmtNum(fixedCosts)}/yr = Sales/CEPA $180k + KS QA $90k + Docs/Liaison $90k + Trade-Credit Admin $90k) yield <strong>Operating Profit Before Tax (EBIT)</strong>. Separate 45-day WC facility (~$1.37M; est. ~$102.6k/yr interest @ 7.5%) and $0 CapEx sit below EBIT.</div>
+              <div><strong>OpEx vs Working Capital (No Double-Counting):</strong> Operating Fixed Costs (${fmtNum(fixedCosts)}/yr = Sales/CEPA $180k + KS QA $90k + Docs/Liaison $90k + Trade-Credit Admin $90k) yield <strong>Operating Profit (EBIT): {fmtUsd(fin.profit)}</strong>. Deducting separate annual financing cost (~$102,600 on ~$1.37M 45-day WC @ 7.5%) yields <strong>Illustrative Profit Before Tax: {fmtUsd(fin.profit - 102600)}</strong> ($0 CapEx).</div>
             </div>
             <div className="mt-2 p-2.5 rounded-lg bg-amber-50 border border-amber-200 flex items-start gap-2 text-xs text-amber-900">
               <AlertTriangle className="w-4 h-4 shrink-0 mt-0.5 text-amber-600" />
